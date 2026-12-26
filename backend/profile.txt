@@ -1,0 +1,75 @@
+Name: Kartik Kumar Mishra
+Education: B.Tech E&TC | Bharati Vidyapeeth College of Engineering Pune 
+CGPA: 8.3
+Kendriya Vidyalaya | Class 10th: 83.2% | Class XII: 80.2%
+
+
+SUMMARY: 
+B.Tech Electronics and Telecommunication graduate with hands-on experience in software development, backend engineering, and AI-powered application development. Proficient in Java, JavaScript, Python, React, Node.js, Express.js, and databases including MongoDB, PostgreSQL, and Redis. Experienced in building full-stack applications, integrating REST APIs, working with LLMs, and developing AI-driven solutions using Generative AI and Agentic AI concepts. A continuous learner with an interest in scalable backend systems, intelligent automation, and data-driven engineering.
+
+Achievements & Highlights
+- Completed a 4-month Software Development Internship at First-Buy, working with React, Redux, REST APIs, and AWS.
+- Improved Lighthouse performance score by 33.76% through frontend optimisation.
+- Reduced API errors by 25% through application improvements.
+- Improved application responsiveness by approximately 30%.
+- Participated in the AU Small Finance Bank Hackathon.
+- Participated in Smart India Hackathon (SIH) during college.
+- Participated in multiple inter-college debate competitions.
+- Completed AI and Generative AI learning programmes through Outskill.
+- Explored Agentic AI concepts and workflows through Outskill programmes.
+- Developed projects spanning AI-powered resume analysis, backend rate limiting, and full-stack web development.
+
+EXPERIENCE: 
+First-Buy Rewards — Software Development Intern
+June 2025– Sept 2025– Developed and tested responsive web applications using React, JavaScript, Tailwind CSS, Redux, and REST APIs;
+debugged application issues and validated API behavior using Postman, contributing to an approximately 25% reduction
+in API error rates.– Integrated frontend applications with backend services and deployed application components using AWS EC2, S3, and
+RDS; implemented token-based authentication and caching to improve application response performance.– Investigated frontend performance issues and optimized application workflows using Lighthouse, improving the
+performance score by 33.76% and cross-device consistency by approximately 30%.
+
+PROFESSIONAL SUMMARY
+Software developer interested in
+AI engineering and backend development.Currently learning AI and ML concepts and diving deep into the development cycle of the software and making the project around the concepts I've learned to keep up my learning. Also I'm a nerd who loves to read about tech hence have look into AI news and what tech trends are going and how businesses and govt. is integrating the AI finely. Recently worked on some of the projects like CV forge which analyses my resume and help me tailor my resume based on specific Job description and gives me Tailored resume with weakpoints and how to cover it up and also ways to tackle technical and behaviorial questions. and Currently working upon Making a RAG based project to efficiently utilise user or inventory data to give meaningful insight about the  
+
+TECHNICAL SKILLS
+Languages: Java, JavaScript, Python
+Frontend: React, Next.js, Tailwind CSS, Material UI, Lighthouse, Chrome Dev Tools
+Backend: Node.js, Express, FastAPI, AWS, Docker[Basic], RESTful APIs
+Database: MongoDB, MySQL, Redis
+AI: LLM APIs, Prompt Engineering, RAG, Hugging Face, Vector DBs[Basic], Langchain
+Testing: Jest, Manual Testing, Postman, Thunderclient
+
+PROJECTS
+1. CVForge:(also called UMI Analyzer and ResumeIQ at earlier stages) is a full-stack, AI-driven resume/CV–to–job-description matching platform you built with React on the frontend and Node.js/Express with MongoDB on the backend, structured as two separately deployable units (a frontend Vite app and a backend Express app) within the same repo, each pushed as its own Vercel project and wired together via VITE_API_URL on the client side and FRONTEND_URL-based CORS plus secret-managed API keys on the server side. The core achievement is a semantic matching engine that takes a resume and a job description and produces a quantitative match score, using LLM calls (Gemini, Mistral, and OpenAI integrations) orchestrated through structured, validated prompt workflows — you used Zod for schema validation of LLM outputs and Puppeteer plus pdf-parse for extracting and processing resume content from PDFs. On top of the scoring, the system has an automated regeneration loop: whenever a resume's match score against a target JD falls below a 70–75% threshold, it triggers an LLM-driven rewrite pass that improves the resume's alignment, and you also added generation of likely interview questions tailored to the JD. The headline result you'd cite from this project is a roughly 50% reduction in manual resume-tailoring time, which is the strongest "I built real AI product logic, not just a wrapper" evidence in your portfolio — it shows end-to-end skills in prompt engineering, multi-LLM evaluation/fallback design, structured output enforcement, PDF text extraction, and a decoupled two-service deployment architecture on Vercel.
+2. Limiter.io: From what's on record, Limiter.io / limiter-con is a Node.js backend/API project built around Redis-based rate-limiting middleware — the kind of component that sits in front of an API to throttle requests per client/key. The distinctive, "this shows real backend chops" points about it are:
+
+Distributed state, not local state — using Redis (rather than in-memory counters) means the rate limit is consistent across multiple server instances/processes, which is the hard part of rate limiting at scale. A naive limiter breaks the moment you horizontally scale; a Redis-backed one doesn't.
+Request throttling as middleware — designed to plug into an existing Express-style request pipeline rather than being a bolted-on script, which is the production-grade way to do it.
+Multi-server consistency — explicitly built to keep counts correct when multiple app servers are hitting the same Redis store concurrently (a classic race-condition problem: increment-and-check needs to be atomic, usually via Lua scripting or INCR+EXPIRE patterns in Redis).
+Backend stability under load — the stated goal was protecting the API from abuse/overload, which is the real-world reason rate limiters exist (cost control, fair usage, DDoS mitigation).
+
+3. Chatbot: SigmaGPT is a full MERN-stack ChatGPT clone: React (Vite) frontend, Express/Node backend with ES Modules, MongoDB via Mongoose for persistence, and Google Gemini as the model provider — plugged in through an OpenAI-compatible REST endpoint rather than Gemini's native SDK. That last choice is the most interesting architectural decision in the repo: by routing through an OpenAI-shaped interface (Backend/utils/openai.js), you've decoupled the app from any one vendor's API shape — swapping in actual OpenAI, or any other OpenAI-compatible provider (Groq, OpenRouter, local models via Ollama, etc.) would be a config change, not a rewrite. That's a real "I thought about portability" signal.
+
+A few other things that stand out as good practice rather than just feature-checklist items:
+
+Stateful multi-thread chat with real persistence — threads are modeled explicitly (models/Thread.js) and backed in MongoDB, so conversations survive restarts and users can create/switch/delete threads, not just a single ephemeral session.
+Context-aware memory done correctly — full prior message history is passed back to the model on every turn, which is the actual mechanism that makes a chatbot "remember" (LLMs are stateless; the app has to do the remembering), and getting the history-window logic right without blowing up token usage is a non-trivial detail even if it's simple here.
+UX polish that's easy to skip but you didn't: word-by-word streaming typing effect, markdown rendering with react-markdown, and syntax-highlighted code blocks via rehype-highlight — this is the stuff that makes an AI chat UI feel like the real thing instead of a raw textbox.
+Clean separation of concerns on the backend — models/, routes/, utils/ split with dedicated route files for /api/chat and /api/thread, rather than one monolithic server file.
+Security hygiene called out explicitly — .env git-ignored, JWT secret externalized, and a note about handling Mongo's DNS SRV query fallback cleanly (a real gotcha with MongoDB Atlas connection strings that trips up a lot of beginners).
+
+Career Interests & Domains
+Primary interests:
+1. Backend Engineering
+2. AI Engineering and Generative AI
+3. Data Engineering
+4. Database Management and Data Engineering
+5. Full-Stack Development (MERN Stack)
+Secondary interests:
+6. Database Administration and Data Management
+7. Frontend Development
+
+Additional skill: 
+I am upskilling in the domain of generative AI, RAG, and ML concepts. Also, I am improving my problem-solving ability by solving data structures and algorithm questions in core Java and improving my object-oriented programming skills.
+
+Adding on to it, I am also focusing upon the database management system and learning the MySQL database. As I already have expertise in the NoSQL database, I am improving my expertise by recalling and revisiting my concepts of MySQL
